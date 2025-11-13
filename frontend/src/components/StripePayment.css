@@ -1,0 +1,51 @@
+.payment-form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.payment-amount {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.payment-amount h3 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.card-element-container {
+  margin-bottom: 1.5rem;
+}
+
+.card-element-container label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.card-element-container .StripeElement {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+}
+
+.payment-form .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.payment-form .error {
+  color: #dc3545;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background-color: #f8d7da;
+  border-radius: 4px;
+}
+
+

@@ -1,0 +1,1070 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.register-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+  background-size: cover;
+  opacity: 0.2;
+}
+
+.register-card {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 550px;
+  position: relative;
+  z-index: 1;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.4s ease;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding: 0 0.5rem;
+}
+
+.progress-step {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.progress-step.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.progress-step.current {
+  transform: scale(1.15);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* Register Step */
+.register-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-icon {
+  font-size: 5rem;
+  color: #667eea;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.register-step h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.step-description {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2.5rem;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+/* Role Selection */
+.role-selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.role-card {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-height: 200px;
+}
+
+.role-card:hover {
+  border-color: #667eea;
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.role-card.selected {
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+  transform: translateY(-5px);
+}
+
+.role-icon {
+  font-size: 3.5rem;
+  color: #667eea;
+  transition: transform 0.3s ease;
+}
+
+.role-card.selected .role-icon {
+  transform: scale(1.1);
+}
+
+.role-card h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.role-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Form Fields */
+.form-fields {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1.05rem;
+}
+
+.input-large {
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  background: #f9f9f9;
+  font-family: inherit;
+}
+
+.input-large:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 5px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+.input-group textarea.input-large {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.input-group small {
+  display: block;
+  margin-top: 0.5rem;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* Profile Picture Upload */
+.profile-picture-upload {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.picture-preview {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #667eea;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.picture-preview:hover {
+  transform: scale(1.05);
+}
+
+.picture-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.picture-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.placeholder-icon {
+  font-size: 5rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.picture-placeholder p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.upload-button {
+  cursor: pointer;
+}
+
+.upload-button input[type="file"] {
+  display: none;
+}
+
+/* Personality Types */
+.personality-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.personality-type-card {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  min-height: 180px;
+}
+
+.personality-type-card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.personality-type-card.selected {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.personality-type-card.selected.primary {
+  border-width: 4px;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.type-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.personality-type-card:hover .type-icon {
+  transform: scale(1.1);
+}
+
+.personality-type-card.selected .type-icon {
+  transform: scale(1.15);
+}
+
+.personality-type-card h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.personality-type-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.type-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.primary-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.subtype-badge {
+  background: #4ECDC4;
+  color: white;
+  box-shadow: 0 2px 8px rgba(78, 205, 196, 0.3);
+}
+
+.selected-types-preview {
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.selected-types-preview strong {
+  color: #333;
+  margin-right: 0.5rem;
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0.25rem;
+}
+
+.primary-type-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.subtype-type-tag {
+  background: #4ECDC4;
+  color: white;
+}
+
+.no-interests-message {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+/* Interests */
+.interests-section {
+  margin-top: 2rem;
+}
+
+.interests-section label {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.interests-subsection {
+  margin-bottom: 2rem;
+}
+
+.interests-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+/* Custom Interests */
+.custom-interests-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px dashed #e0e0e0;
+}
+
+.custom-interest-input-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.custom-interest-input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.add-interest-btn {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 100px;
+}
+
+.add-interest-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.custom-interests-section small {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Selected Interests Display */
+.selected-interests-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f0f7ff;
+  border-radius: 12px;
+  border: 2px solid #667eea;
+}
+
+.selected-interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.selected-interest-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.selected-interest-tag.custom {
+  border-color: #4ECDC4;
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(78, 205, 196, 0.05) 100%);
+}
+
+.selected-interest-tag span {
+  flex: 1;
+}
+
+.remove-interest-btn {
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+}
+
+.remove-interest-btn:hover {
+  background: #ff4444;
+  color: white;
+  transform: scale(1.1);
+}
+
+.selected-interest-tag.custom .remove-interest-btn:hover {
+  background: #ff6b6b;
+}
+
+.interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+  justify-content: center;
+}
+
+.interest-tag {
+  padding: 0.85rem 1.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 30px;
+  background: white;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.interest-tag:hover {
+  border-color: #667eea;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.interest-tag.selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  color: white;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
+  transform: translateY(-2px);
+}
+
+.interest-tag.selected:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.check-icon {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.interests-section small {
+  display: block;
+  text-align: center;
+  color: #999;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.external-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.external-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.input-group select {
+  cursor: pointer;
+}
+
+.input-group optgroup {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.input-group option {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Zodiac & MBTI Selection */
+
+/* Zodiac Cards */
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.zodiac-card {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  min-height: 140px;
+}
+
+.zodiac-card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.zodiac-card.selected {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.zodiac-symbol {
+  font-size: 3rem;
+  margin-bottom: 0.25rem;
+  transition: transform 0.3s ease;
+}
+
+.zodiac-card:hover .zodiac-symbol {
+  transform: scale(1.15);
+}
+
+.zodiac-card.selected .zodiac-symbol {
+  transform: scale(1.2);
+}
+
+.zodiac-card h4 {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.zodiac-dates {
+  margin: 0;
+  color: #999;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.zodiac-element {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #f0f0f0;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.zodiac-card.selected .zodiac-element {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+.selection-check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* MBTI Cards */
+.mbti-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mbti-category {
+  margin-bottom: 1rem;
+}
+
+.mbti-category-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: left;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.mbti-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.mbti-card {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  min-height: 150px;
+}
+
+.mbti-card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.mbti-card.selected {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.mbti-type-code {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
+}
+
+.mbti-card:hover .mbti-type-code {
+  transform: scale(1.1);
+}
+
+.mbti-card.selected .mbti-type-code {
+  transform: scale(1.15);
+}
+
+.mbti-card h4 {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mbti-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.mbti-help-text {
+  display: block;
+  text-align: center;
+  color: #999;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* Step Actions */
+.step-actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.step-actions .btn {
+  flex: 1;
+  padding: 1.1rem;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.btn-large {
+  padding: 1.2rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+  border-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .register-container {
+    padding: 1rem;
+  }
+
+  .register-card {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    min-height: 550px;
+  }
+
+  .register-step h1 {
+    font-size: 1.75rem;
+  }
+
+  .step-icon {
+    font-size: 3.5rem;
+  }
+
+  .step-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .role-selection {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .role-card {
+    padding: 1.5rem;
+    min-height: 160px;
+  }
+
+  .role-icon {
+    font-size: 2.5rem;
+  }
+
+  .picture-preview {
+    width: 180px;
+    height: 180px;
+  }
+
+  .placeholder-icon {
+    font-size: 4rem;
+  }
+
+  .personality-types-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .personality-type-card {
+    padding: 1.25rem;
+    min-height: 150px;
+  }
+
+  .type-icon {
+    font-size: 2rem;
+  }
+
+  .interests-grid {
+    gap: 0.65rem;
+  }
+
+  .interest-tag {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+  }
+
+  .custom-interest-input-group {
+    flex-direction: column;
+  }
+
+  .add-interest-btn {
+    width: 100%;
+  }
+
+  .selected-interests-section {
+    padding: 1rem;
+  }
+
+  .selected-interest-tag {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .zodiac-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .zodiac-card {
+    padding: 1rem;
+    min-height: 120px;
+  }
+
+  .zodiac-symbol {
+    font-size: 2.5rem;
+  }
+
+  .mbti-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mbti-card {
+    padding: 1rem;
+    min-height: 130px;
+  }
+
+  .mbti-type-code {
+    font-size: 1.3rem;
+  }
+
+  .mbti-categories {
+    gap: 1.5rem;
+  }
+
+  .step-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .step-actions .btn {
+    width: 100%;
+  }
+
+  .progress-steps {
+    padding: 0;
+  }
+
+  .progress-step {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .register-step h1 {
+    font-size: 1.5rem;
+  }
+
+  .step-icon {
+    font-size: 3rem;
+  }
+
+  .role-card {
+    padding: 1.25rem;
+  }
+
+  .picture-preview {
+    width: 150px;
+    height: 150px;
+  }
+}

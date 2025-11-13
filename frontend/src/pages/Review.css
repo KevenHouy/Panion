@@ -1,0 +1,91 @@
+.review {
+  min-height: calc(100vh - 200px);
+}
+
+.review h1 {
+  margin-bottom: 2rem;
+}
+
+.review-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.review-booking-info {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.review-booking-info h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.review-booking-info p {
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.review-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rating-input {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.star-button {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  padding: 0;
+}
+
+.star-button:hover {
+  transform: scale(1.2);
+}
+
+.star-button.active {
+  filter: brightness(1.2);
+}
+
+.rating-text {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.review-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.review-form .input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.review-form .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .review-form {
+    padding: 1.5rem;
+  }
+}
+
+

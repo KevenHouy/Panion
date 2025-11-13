@@ -1,0 +1,37 @@
+{
+  "name": "panion-backend",
+  "version": "1.0.0",
+  "description": "Panion - Rent a Friend Companion App Backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": ["companionship", "booking", "social"],
+  "author": "KevenHouy",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "express-validator": "^7.0.1",
+    "multer": "^1.4.5-lts.1",
+    "stripe": "^14.5.0",
+    "googleapis": "^126.0.1",
+    "nodemailer": "^6.9.7",
+    "socket.io": "^4.6.1",
+    "moment": "^2.29.4",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
+
+
